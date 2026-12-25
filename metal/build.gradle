@@ -1,0 +1,29 @@
+// Drawing on Metal: the Java side and a small library in Objective-C.
+apply from: rootProject.file('gradle/mod.gradle')
+
+base.archivesName = 'osxshader'
+
+def library = layout.buildDirectory.file('native/natives/libosxshader.dylib')
+
+tasks.register('compileNative', Exec) {
+	def folder = file('src/main/native')
+	inputs.dir folder
+	outputs.file library
+	executable 'clang'
+	args '-dynamiclib', '-install_name', '@rpath/libosxshader.dylib', '-arch', 'arm64', '-mmacosx-version-min=15.0', '-O2', '-Wall', '-fno-objc-arc', '-o', library.get().asFile
+	for (name in ['AppKit', 'CoreVideo', 'Metal', 'MetalFX', 'QuartzCore']) args '-framework', name
+	args fileTree(folder).matching { include '*.m' }.files.sort()
+}
+
+processResources {
+	dependsOn compileNative
+	from layout.buildDirectory.dir('native')
+}
+
+// For the test scripts, which start the game without Gradle.
+tasks.register('writeRunClasspath') {
+	def list = layout.buildDirectory.file('run-client/classpath.txt'), needed = sourceSets.main.runtimeClasspath
+	dependsOn configureClientLaunch, classes
+	outputs.file list
+	doLast { list.get().asFile.text = needed.asPath }
+}

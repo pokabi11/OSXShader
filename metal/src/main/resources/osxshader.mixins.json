@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "io.github.pokabi11.osxshader.metal.mixin",
+  "plugin": "io.github.pokabi11.osxshader.start.Hooks",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "PreferredGraphicsApiMixin",
+    "RetinaGuiScaleMixin",
+    "BorderlessFullscreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

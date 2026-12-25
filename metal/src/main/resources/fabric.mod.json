@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "osxshader",
+  "version": "${version}",
+  "name": "OSXShader",
+  "description": "Minecraft on Apple Metal, with shader packs.",
+  "license": "LGPL-3.0-only",
+  "icon": "assets/osxshader/icon.png",
+  "authors": [
+    "pokabi11"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "io.github.pokabi11.osxshader.start.HookList"
+    ]
+  },
+  "mixins": [
+    "osxshader.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.4",
+    "java": ">=25"
+  },
+  "breaks": {
+    "sodium": "*"
+  }
+}

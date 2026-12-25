@@ -1,0 +1,20 @@
+// Shader packs, the settings page and what makes the game itself quicker. Needs the other module in the game.
+apply from: rootProject.file('gradle/mod.gradle')
+
+base.archivesName = 'osxshader-shaders'
+loom.accessWidenerPath = file('src/main/resources/osxshader-shaders.classtweaker')
+
+repositories {
+	exclusiveContent {
+		forRepository { maven { url = 'https://maven.terraformersmc.com/releases/' } }
+		filter { includeGroup 'com.terraformersmc' }
+	}
+}
+
+dependencies {
+	compileOnly project(':metal')
+	// Blocks that other mods draw through Fabric's own way (FabricFacesMixin); works without it.
+	compileOnly "net.fabricmc.fabric-api:fabric-api:$fabric_api_version"
+	// Only for our button in Mod Menu's list; works without it.
+	compileOnly('com.terraformersmc:modmenu:22.0.0-rc.3') { transitive = false }
+}

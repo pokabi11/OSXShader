@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "io.github.pokabi11.osxshader.hooks",
+  "plugin": "io.github.pokabi11.osxshader.start.Hooks",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "speed.BoxMixin",
+    "speed.BufferBuilderMixin",
+    "speed.ClientLanguageMixin",
+    "speed.EntityMixin",
+    "speed.EntityRendererMixin",
+    "speed.ModelPartMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

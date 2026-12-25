@@ -1,0 +1,11 @@
+build/
+.gradle/
+run/
+logs/
+*.log
+__pycache__/
+.DS_Store
+.idea/
+*.iml
+.vscode/
+/OSXShader-*.jar

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "osxshader_shaders",
+  "version": "${version}",
+  "name": "OSXShader: Shaders",
+  "authors": [
+    "pokabi11"
+  ],
+  "description": "The shader packs of OSXShader.",
+  "icon": "assets/osxshader_shaders/icon.png",
+  "custom": {
+    "modmenu": {
+      "parent": "osxshader"
+    }
+  },
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "io.github.pokabi11.osxshader.shaders.Start"
+    ],
+    "modmenu": [
+      "io.github.pokabi11.osxshader.ui.FromModMenu"
+    ]
+  },
+  "accessWidener": "osxshader-shaders.classtweaker",
+  "mixins": [
+    "osxshader-speed.mixins.json",
+    "osxshader-packs.mixins.json",
+    "osxshader-shaders-ui.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "osxshader": "*"
+  },
+  "license": "LGPL-3.0-only"
+}

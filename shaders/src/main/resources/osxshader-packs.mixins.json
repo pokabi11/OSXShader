@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "io.github.pokabi11.osxshader.shaders.library.mixin",
+  "plugin": "io.github.pokabi11.osxshader.start.Hooks",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "FpsCounterMixin",
+    "FrameLimitMixin",
+    "FramePaceMixin",
+    "KeysMixin",
+    "KeysTickMixin",
+    "MeshIndexAccess",
+    "OptionTextAccess",
+    "VideoPageMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
